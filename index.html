@@ -174,6 +174,11 @@ input.name {
 .demo { background: #f6f8fd; border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 12px; }
 .demo .ar { direction: rtl; font-size: 34px; font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; }
 .demo .cap { font-size: 13px; color: #5a6380; margin-top: 4px; }
+.learn p { font-size: 19px; line-height: 1.4; margin: 0 0 10px 0; }
+.learn p b { font-size: 20px; }
+.opt { font-size: 18px; }
+.q { font-size: 21px; }
+.hint { font-size: 15px; }
 .signframe { width: 84px; height: 76px; border: 2px dashed #c9d2ea; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; overflow: hidden; }
 .signmark { font-size: 110px; line-height: 1; position: relative; top: 22px; margin-right: 14px; }
 .mistake .signframe { width: 48px; height: 44px; border-width: 1.5px; border-radius: 9px; margin: 2px 0 6px 0; }
@@ -194,75 +199,52 @@ input.name {
   var SECTIONS = [
     {
       name: "Wie viele Buchstaben?",
-      arName: "عدد الحروف",
-      learn: "<p>Das arabische Alphabet hat <b>28 Buchstaben</b>.</p>"
-           + "<p>Das <b>Alif</b> schreibst du <b>ohne Hamza</b>.</p>"
-           + "<p>Z\u00e4hlst du die <b>Hamza</b> als eigenen Buchstaben dazu, sind es <b>29</b>.</p>",
+      arName: "\u0639\u062f\u062f \u0627\u0644\u062d\u0631\u0648\u0641",
+      learn: "<p>Das Alphabet hat <b>28 Buchstaben</b>.</p>"
+           + "<p>Mit der <b>Hamza</b> sind es <b>29</b>.</p>",
       questions: [
-        { q: "Wie viele Buchstaben hat das arabische Alphabet?",
-          hint: "Das Alif ohne Hamza ist mitgez\u00e4hlt.",
-          options: ["26", "28", "29"], correct: 1,
-          why: "28 Buchstaben. Das Alif ist dabei, aber ohne Hamza." },
-        { q: "Wie schreibst du das Alif?",
-          hint: "Die Hamza z\u00e4hlt nicht zum Alif.",
-          options: ["mit Hamza", "ohne Hamza"], correct: 1,
-          why: "Das Alif schreibst du ohne Hamza." },
-        { q: "Wann sind es 29 Buchstaben?",
-          hint: "28 und ein Buchstabe mehr.",
-          options: ["Wenn die Hamza als eigener Buchstabe dazukommt", "Wenn ein Wort lang ist", "Wenn man von links schreibt"], correct: 0,
-          why: "Mit der Hamza als eigenem Buchstaben sind es 29." }
+        { q: "Wie viele Buchstaben hat das Alphabet?",
+          hint: "Ohne Hamza.",
+          options: ["28", "29"], correct: 0,
+          why: "28 Buchstaben." },
+        { q: "Wann sind es 29?",
+          hint: "28 und die Hamza.",
+          options: ["Wenn die Hamza dazukommt", "Wenn das Wort lang ist"], correct: 0,
+          why: "Mit der Hamza sind es 29." }
       ]
     },
     {
-      name: "Schreiben und Richtung",
-      arName: "طريقة الكتابة",
-      learn: "<ul class=\"learnlist\">"
-           + "<li>Arabisch schreibst du <b>von rechts nach links</b>.</li>"
-           + "<li>Die Buchstaben werden <b>verbunden</b>.</li>"
-           + "<li><b>Gro\u00df- und Kleinbuchstaben</b> gibt es nicht.</li></ul>",
+      name: "Schreiben",
+      arName: "\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u0643\u062a\u0627\u0628\u0629",
+      learn: "<p>Du schreibst <b>von rechts nach links</b>.</p>"
+           + "<p>Die Buchstaben <b>h\u00e4ngen zusammen</b>.</p>",
       questions: [
-        { q: "In welche Richtung schreibst du Arabisch?",
-          hint: "Du f\u00e4ngst auf der rechten Seite an.",
-          options: ["von links nach rechts", "von rechts nach links"], correct: 1,
+        { q: "In welche Richtung schreibst du?",
+          hint: "Du f\u00e4ngst rechts an.",
+          options: ["von rechts nach links", "von links nach rechts"], correct: 0,
           why: "Von rechts nach links." },
-        { q: "Werden die Buchstaben in einem Wort verbunden?",
-          hint: "Wie eine Handschrift.",
-          options: ["Ja, meistens", "Nein, immer getrennt"], correct: 0,
-          why: "Ja, die Buchstaben h\u00e4ngen meistens zusammen." },
         { q: "Gibt es Gro\u00df- und Kleinbuchstaben?",
-          hint: "Jeder Buchstabe hat nur eine Form, groß oder klein gibt es nicht.",
-          options: ["Ja", "Nein"], correct: 1,
-          why: "Nein. Es gibt keine Gro\u00df- und Kleinschreibung." }
+          hint: "Jeder Buchstabe hat eine Form.",
+          options: ["Nein", "Ja"], correct: 0,
+          why: "Nein, jeder Buchstabe hat nur eine Form." }
       ]
     },
     {
       name: "Fatha und Damma",
-      arName: "الفتحة والضمة",
-      learn: "<p>Die <b>Fatha</b> ist ein kleiner Strich oben. Sie gibt den Laut <b>a</b>.</p>"
+      arName: "\u0627\u0644\u0641\u062a\u062d\u0629 \u0648\u0627\u0644\u0636\u0645\u0629",
+      learn: "<p><b>Fatha = a</b>. Sie steht oben.</p>"
            + "<div class=\"demo\"><div class=\"signframe\"><span class=\"signmark\">\u064e</span></div><div class=\"cap\">Fatha = a</div></div>"
-           + "<p>Die <b>Damma</b> ist ein kleines Zeichen oben. Sie gibt den Laut <b>u</b>.</p>"
+           + "<p><b>Damma = u</b>. Sie steht oben.</p>"
            + "<div class=\"demo\"><div class=\"signframe\"><span class=\"signmark\">\u064f</span></div><div class=\"cap\">Damma = u</div></div>",
       questions: [
-        { q: "Was macht die Fatha?",
+        { q: "Die Fatha klingt wie ...",
           hint: "Fatha = a.",
-          options: ["Laut a", "Laut u", "keinen Laut"], correct: 0,
-          why: "Die Fatha gibt den Laut a." },
-        { q: "Was macht die Damma?",
-          hint: "Damma = u.",
-          options: ["Laut a", "Laut u", "keinen Laut"], correct: 1,
-          why: "Die Damma gibt den Laut u." },
-        { q: "Welches Zeichen ist das?", sign: "\u064e",
-          hint: "Ein kurzer, gerader Strich, der schräg steht. Er ist nicht gekringelt.",
-          options: ["die Fatha", "die Damma"], correct: 0,
-          why: "Das ist die Fatha: ein Strich oben, Laut a." },
+          options: ["a", "u"], correct: 0,
+          why: "Fatha = a." },
         { q: "Welches Zeichen ist das?", sign: "\u064f",
-          hint: "Ein kleines, gekringeltes Zeichen, wie ein winziges u. Es ist nicht gerade.",
-          options: ["die Fatha", "die Damma"], correct: 1,
-          why: "Das ist die Damma: Laut u." },
-        { q: "Wo steht die Damma?",
-          hint: "Fatha und Damma stehen beide oben.",
-          options: ["oben \u00fcber dem Zeichen", "unten unter dem Zeichen"], correct: 0,
-          why: "Die Damma steht oben \u00fcber dem Zeichen." }
+          hint: "Ein Kringel oben.",
+          options: ["die Damma", "die Fatha"], correct: 0,
+          why: "Das ist die Damma. Sie klingt wie u." }
       ]
     }
   ];
@@ -288,7 +270,7 @@ input.name {
     var h = topBar("");
     h += "<h1 style=\"text-align:center\">Deine Arabisch-Mission</h1>";
     h += "<div class=\"card\">";
-    h += "<p class=\"small\" style=\"text-align:center\">3 Abschnitte \u00b7 " + TOTAL + " Fragen \u00b7 ca. 4 Minuten</p>";
+    h += "<p class=\"small\" style=\"text-align:center\">3 Abschnitte \u00b7 " + TOTAL + " Fragen \u00b7 ca. 3 Minuten</p>";
     h += "<p class=\"small\" style=\"text-align:center\">Zum Schluss siehst du dein Ergebnis und kannst es deinem Lehrer schicken.</p>";
     h += "</div>";
     h += "<div class=\"card\">";
@@ -305,7 +287,7 @@ input.name {
     h += "<div class=\"card\">";
     h += "<div class=\"qnum\">" + sec.arName + " \u00b7 Abschnitt " + (state.si + 1) + "</div>";
     h += "<h2>" + sec.name + "</h2>";
-    h += fmt(sec.learn);
+    h += "<div class=\"learn\">" + fmt(sec.learn) + "</div>";
     h += "<button class=\"btn primary\" onclick=\"__go()\">Los geht\u2019s</button>";
     h += "</div>";
     app.innerHTML = h;
@@ -532,7 +514,7 @@ input.name {
     state.answers.push({ si: state.si, qi: state.qi, chosen: i, ok: ok });
     var fb = document.getElementById("fb");
     fb.innerHTML = "<div class=\"" + (ok ? "fok" : "fno") + "\">"
-      + "<div class=\"fbt\">" + (ok ? "Richtig!" : "Nicht richtig") + "</div>"
+      + "<div class=\"fbt\">" + (ok ? "Super, richtig!" : "Fast! Richtig ist: " + fmt(q.options[q.correct])) + "</div>"
       + "<div class=\"fbs\">" + fmt(q.why) + "</div></div>"
       + "<button class=\"btn primary\" onclick=\"__next()\">Weiter</button>";
   };
