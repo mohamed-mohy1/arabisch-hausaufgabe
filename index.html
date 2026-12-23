@@ -153,6 +153,8 @@ p { margin: 0 0 10px 0; }
 .mpair .g { font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; font-size: 40px; line-height: 1.4; color: #101528; }
 .mpair .l { font-size: 12px; color: #5a6380; }
 .allgood { background: #dcfce7; border: 2px solid #22c55e; border-radius: 14px; padding: 14px; text-align: center; font-weight: 700; color: #14532d; }
+.shotbox { background: #f1f7f2; border: 2px dashed #22a34a; border-radius: 14px; padding: 14px 12px; margin: 2px 0 14px 0; text-align: center; font-weight: 700; font-size: 17px; line-height: 1.45; color: #14532d; }
+.shotbox .cam { display: block; font-size: 26px; margin-bottom: 4px; }
 
 input.name {
   display: block;
@@ -192,7 +194,10 @@ input.name {
   /* ------------------------------------------------------------------
      EINSTELLUNG: WhatsApp-Nummer, an die das Ergebnis geht.
      Nur diese eine Zeile aendern. Internationales Format, nur Ziffern,
-     z. B. "201012345678". Leer = WhatsApp oeffnet die Kontaktauswahl.
+     z. B. "201012345678".
+     Leer = kein WhatsApp-Button; der Schueler bekommt stattdessen den
+     Hinweis, einen Screenshot zu schicken. Sobald hier eine Nummer steht,
+     erscheint der Button wieder.
      ------------------------------------------------------------------ */
   var SEND_TO_WHATSAPP = "";
 
@@ -479,16 +484,22 @@ input.name {
     h += "</div>";
 
     h += "<div class=\"card\">";
-    h += "<p class=\"small\" style=\"text-align:center;margin-bottom:12px\">Schick dein Ergebnis an deinen Lehrer.</p>";
-    h += "<a class=\"btn green\" id=\"wa\" href=\"#\">Ergebnis per WhatsApp senden</a>";
+    var num = String(SEND_TO_WHATSAPP).replace(/[^0-9]/g, "");
+    if (num) {
+      h += "<p class=\"small\" style=\"text-align:center;margin-bottom:12px\">Schick dein Ergebnis an deinen Lehrer.</p>";
+      h += "<a class=\"btn green\" id=\"wa\" href=\"#\">Ergebnis per WhatsApp senden</a>";
+    } else {
+      h += "<div class=\"shotbox\"><span class=\"cam\">&#128247;</span>Mach einen Screenshot von diesem Ergebnis und schick ihn deinem Lehrer.</div>";
+    }
     h += "<button class=\"btn\" onclick=\"__restart()\">Nochmal spielen</button>";
-    h += "<p class=\"tiny\" style=\"text-align:center;margin:6px 0 0 0\">Tipp: Du kannst diese Seite auch als Screenshot speichern.</p>";
     h += "</div>";
 
     app.innerHTML = h;
-    var msg = buildMessage();
-    var num = String(SEND_TO_WHATSAPP).replace(/[^0-9]/g, "");
-    document.getElementById("wa").href = (num ? "https://wa.me/" + num : "https://wa.me/") + "?text=" + encodeURIComponent(msg);
+    if (num) {
+      var msg = buildMessage();
+      var wa = document.getElementById("wa");
+      if (wa) wa.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+    }
   }
 
   window.__start = function() {
