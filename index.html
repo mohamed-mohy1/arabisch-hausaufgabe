@@ -174,6 +174,10 @@ input.name {
 .demo { background: #f6f8fd; border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 12px; }
 .demo .ar { direction: rtl; font-size: 34px; font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; }
 .demo .cap { font-size: 13px; color: #5a6380; margin-top: 4px; }
+.signframe { width: 84px; height: 76px; border: 2px dashed #c9d2ea; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; overflow: hidden; }
+.signmark { font-size: 110px; line-height: 1; position: relative; top: 22px; }
+.mistake .signframe { width: 48px; height: 44px; border-width: 1.5px; border-radius: 9px; margin: 2px 0 6px 0; }
+.mistake .signmark { transform: scale(0.52); transform-origin: center center; }
 </style>
 </head>
 <body>
@@ -226,7 +230,7 @@ input.name {
           options: ["Ja, meistens", "Nein, immer getrennt"], correct: 0,
           why: "Ja, die Buchstaben h\u00e4ngen meistens zusammen." },
         { q: "Gibt es Gro\u00df- und Kleinbuchstaben?",
-          hint: "Denk an das deutsche A und a.",
+          hint: "Jeder Buchstabe hat nur eine Form, groß oder klein gibt es nicht.",
           options: ["Ja", "Nein"], correct: 1,
           why: "Nein. Es gibt keine Gro\u00df- und Kleinschreibung." }
       ]
@@ -235,9 +239,9 @@ input.name {
       name: "Fatha und Damma",
       arName: "الفتحة والضمة",
       learn: "<p>Die <b>Fatha</b> ist ein kleiner Strich oben. Sie gibt den Laut <b>a</b>.</p>"
-           + "<div class=\"demo\"><div class=\"ar\">\u0640\u064e</div><div class=\"cap\">Fatha = a</div></div>"
+           + "<div class=\"demo\"><div class=\"signframe\"><span class=\"signmark\">\u064e</span></div><div class=\"cap\">Fatha = a</div></div>"
            + "<p>Die <b>Damma</b> ist ein kleines Zeichen oben. Sie gibt den Laut <b>u</b>.</p>"
-           + "<div class=\"demo\"><div class=\"ar\">\u0640\u064f</div><div class=\"cap\">Damma = u</div></div>",
+           + "<div class=\"demo\"><div class=\"signframe\"><span class=\"signmark\">\u064f</span></div><div class=\"cap\">Damma = u</div></div>",
       questions: [
         { q: "Was macht die Fatha?",
           hint: "Fatha = a.",
@@ -247,12 +251,12 @@ input.name {
           hint: "Damma = u.",
           options: ["Laut a", "Laut u", "keinen Laut"], correct: 1,
           why: "Die Damma gibt den Laut u." },
-        { q: "Welches Zeichen ist das?", ar: "\u0640\u064e",
-          hint: "Es ist ein gerader kleiner Strich oben.",
+        { q: "Welches Zeichen ist das?", sign: "\u064e",
+          hint: "Ein kurzer, gerader Strich, der schräg steht. Er ist nicht gekringelt.",
           options: ["die Fatha", "die Damma"], correct: 0,
           why: "Das ist die Fatha: ein Strich oben, Laut a." },
-        { q: "Welches Zeichen ist das?", ar: "\u0640\u064f",
-          hint: "Es ist ein kleines gekringeltes Zeichen oben.",
+        { q: "Welches Zeichen ist das?", sign: "\u064f",
+          hint: "Ein kleines, gekringeltes Zeichen, wie ein winziges u. Es ist nicht gerade.",
           options: ["die Fatha", "die Damma"], correct: 1,
           why: "Das ist die Damma: Laut u." },
         { q: "Wo steht die Damma?",
@@ -317,7 +321,7 @@ input.name {
     h += "<div class=\"qnum\">Frage " + n + " von " + TOTAL + "</div>";
     h += "<div class=\"qbar\"><i style=\"width:" + pct + "%\"></i></div>";
     h += "<div class=\"q\">" + fmt(q.q) + "</div>";
-    if (q.ar) { h += "<div class=\"arbig\">" + q.ar + "</div>"; }
+    if (q.sign) { h += "<div class=\"signframe\"><span class=\"signmark\">" + q.sign + "</span></div>"; }
     if (q.hint) { h += "<div class=\"hint\">Tipp: " + fmt(q.hint) + "</div>"; }
     h += "<div id=\"opts\">";
     for (var i = 0; i < q.options.length; i++) {
@@ -417,7 +421,7 @@ input.name {
       var a = state.answers[k];
       if (!a.ok) {
         var q = SECTIONS[a.si].questions[a.qi];
-        wrong.push("- " + SECTIONS[a.si].arName + " | " + stripTags(q.q) + (q.ar ? " (" + q.ar + ")" : "")
+        wrong.push("- " + SECTIONS[a.si].arName + " | " + stripTags(q.q) + (q.sign ? " (\u25CC" + q.sign + ")" : "")
           + " | جاوب: " + stripTags(q.options[a.chosen])
           + " | الصح: " + stripTags(q.options[q.correct]));
       }
@@ -466,7 +470,8 @@ input.name {
         var q = SECTIONS[a.si].questions[a.qi];
         wrongList.push("<div class=\"mistake\">"
           + "<div class=\"tag\">" + SECTIONS[a.si].arName + " \u00b7 " + SECTIONS[a.si].name + "</div>"
-          + "<div class=\"mq\">" + fmt(q.q) + (q.ar ? " <span class=\"mqar\">" + q.ar + "</span>" : "") + "</div>"
+          + "<div class=\"mq\">" + fmt(q.q) + "</div>"
+          + (q.sign ? "<div class=\"signframe\"><span class=\"signmark\">" + q.sign + "</span></div>" : "")
           + (q.arOpts
             ? (function() {
                 var g1 = splitOption(q.options[a.chosen]);
