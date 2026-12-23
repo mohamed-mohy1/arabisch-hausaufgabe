@@ -66,7 +66,7 @@ p { margin: 0 0 10px 0; }
 .arbig {
   direction: rtl;
   text-align: center;
-  font-size: 70px;
+  font-size: 84px;
   line-height: 1.5;
   margin: 4px 0 16px 0;
   color: #0b1030;
@@ -80,6 +80,8 @@ p { margin: 0 0 10px 0; }
   margin: 2px 0 10px 0;
   font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
 }
+
+.hint { font-size: 14px; color: #4b5473; background: #eef2fc; border-radius: 10px; padding: 8px 10px; margin: 0 0 12px 0; }
 
 .opt {
   display: block;
@@ -189,22 +191,21 @@ input.name {
       name: "Wie viele Buchstaben?",
       arName: "عدد الحروف",
       learn: "<p>Das arabische Alphabet hat <b>28 Buchstaben</b>.</p>"
-           + "<p>Das <b>Alif</b> schreibst du <b>ohne Hamza</b>:</p>"
-           + "<div class=\"demo\"><div class=\"ar\">ا</div><div class=\"cap\">Alif ohne Hamza</div></div>"
-           + "<p>Z\u00e4hlst du die <b>Hamza</b> (أ) als eigenen Buchstaben dazu, sind es <b>29</b>.</p>",
+           + "<p>Das <b>Alif</b> schreibst du <b>ohne Hamza</b>.</p>"
+           + "<p>Z\u00e4hlst du die <b>Hamza</b> als eigenen Buchstaben dazu, sind es <b>29</b>.</p>",
       questions: [
         { q: "Wie viele Buchstaben hat das arabische Alphabet?",
+          hint: "Das Alif ohne Hamza ist mitgez\u00e4hlt.",
           options: ["26", "28", "29"], correct: 1,
-          why: "28 Buchstaben. Das Alif ohne Hamza ist mitgez\u00e4hlt." },
+          why: "28 Buchstaben. Das Alif ist dabei, aber ohne Hamza." },
         { q: "Wie schreibst du das Alif?",
-          options: ["mit Hamza: أ", "ohne Hamza: ا"], arOpts: true, correct: 1,
-          why: "Das Alif schreibst du ohne Hamza: ا." },
-        { q: "Jetzt z\u00e4hlst du die Hamza (أ) als eigenen Buchstaben dazu. Wie viele Buchstaben sind es dann?",
-          options: ["27", "28", "29"], correct: 2,
-          why: "Mit der Hamza als eigenem Buchstaben sind es 29." },
-        { q: "Welches Zeichen ist das Alif ohne Hamza?",
-          options: ["أ", "ا", "ب"], arOpts: true, correct: 1,
-          why: "ا ist das Alif ohne Hamza. أ ist das Alif mit Hamza." }
+          hint: "Die Hamza z\u00e4hlt nicht zum Alif.",
+          options: ["mit Hamza", "ohne Hamza"], correct: 1,
+          why: "Das Alif schreibst du ohne Hamza." },
+        { q: "Wann sind es 29 Buchstaben?",
+          hint: "28 und ein Buchstabe mehr.",
+          options: ["Wenn die Hamza als eigener Buchstabe dazukommt", "Wenn ein Wort lang ist", "Wenn man von links schreibt"], correct: 0,
+          why: "Mit der Hamza als eigenem Buchstaben sind es 29." }
       ]
     },
     {
@@ -212,50 +213,51 @@ input.name {
       arName: "طريقة الكتابة",
       learn: "<ul class=\"learnlist\">"
            + "<li>Arabisch schreibst du <b>von rechts nach links</b>.</li>"
-           + "<li>Die Buchstaben eines Wortes werden <b>verbunden</b>.</li>"
-           + "<li><b>Gro\u00df- und Kleinbuchstaben</b> gibt es nicht.</li></ul>"
-           + "<div class=\"demo\"><div class=\"ar\">بَاب</div><div class=\"cap\">Die Buchstaben h\u00e4ngen zusammen.</div></div>",
+           + "<li>Die Buchstaben werden <b>verbunden</b>.</li>"
+           + "<li><b>Gro\u00df- und Kleinbuchstaben</b> gibt es nicht.</li></ul>",
       questions: [
         { q: "In welche Richtung schreibst du Arabisch?",
+          hint: "Du f\u00e4ngst auf der rechten Seite an.",
           options: ["von links nach rechts", "von rechts nach links"], correct: 1,
-          why: "Arabisch schreibst du von rechts nach links." },
+          why: "Von rechts nach links." },
         { q: "Werden die Buchstaben in einem Wort verbunden?",
-          options: ["Ja, meistens verbunden", "Nein, immer getrennt"], correct: 0,
-          why: "Die Buchstaben h\u00e4ngen meistens zusammen, wie eine Handschrift." },
-        { q: "Gibt es im Arabischen Gro\u00df- und Kleinbuchstaben?",
+          hint: "Wie eine Handschrift.",
+          options: ["Ja, meistens", "Nein, immer getrennt"], correct: 0,
+          why: "Ja, die Buchstaben h\u00e4ngen meistens zusammen." },
+        { q: "Gibt es Gro\u00df- und Kleinbuchstaben?",
+          hint: "Denk an das deutsche A und a.",
           options: ["Ja", "Nein"], correct: 1,
-          why: "Nein, es gibt keine Gro\u00df- und Kleinschreibung." },
-        { q: "Du schreibst ein Wort. An welcher Seite f\u00e4ngst du an?",
-          options: ["Links", "Rechts"], correct: 1,
-          why: "Du f\u00e4ngst rechts an und schreibst nach links." }
+          why: "Nein. Es gibt keine Gro\u00df- und Kleinschreibung." }
       ]
     },
     {
       name: "Fatha und Damma",
       arName: "الفتحة والضمة",
-      learn: "<p>Die <b>Fatha</b> ist ein kleiner Strich <b>\u00fcber</b> dem Buchstaben.</p>"
-           + "<div class=\"demo\"><div class=\"ar\">بَ</div><div class=\"cap\">ba</div></div>"
-           + "<p>Die <b>Damma</b> ist ein kleines Zeichen <b>\u00fcber</b> dem Buchstaben.</p>"
-           + "<div class=\"demo\"><div class=\"ar\">بُ</div><div class=\"cap\">bu</div></div>",
+      learn: "<p>Die <b>Fatha</b> ist ein kleiner Strich oben. Sie gibt den Laut <b>a</b>.</p>"
+           + "<div class=\"demo\"><div class=\"ar\">\u0640\u064e</div><div class=\"cap\">Fatha = a</div></div>"
+           + "<p>Die <b>Damma</b> ist ein kleines Zeichen oben. Sie gibt den Laut <b>u</b>.</p>"
+           + "<div class=\"demo\"><div class=\"ar\">\u0640\u064f</div><div class=\"cap\">Damma = u</div></div>",
       questions: [
-        { q: "Was macht die Fatha mit dem Buchstaben?",
-          options: ["Sie gibt ihm den Laut \u201ea\u201c", "Sie gibt ihm den Laut \u201eu\u201c", "Sie gibt ihm keinen Laut"], correct: 0,
-          why: "Fatha = Laut \u201ea\u201c: بَ = ba." },
-        { q: "Was macht die Damma mit dem Buchstaben?",
-          options: ["Sie gibt ihm den Laut \u201ea\u201c", "Sie gibt ihm den Laut \u201eu\u201c", "Sie gibt ihm keinen Laut"], correct: 1,
-          why: "Damma = Laut \u201eu\u201c: بُ = bu." },
-        { q: "Wie liest du das?", ar: "بَ",
-          options: ["ba", "bu"], correct: 0,
-          why: "بَ = ba (Fatha)." },
-        { q: "Wie liest du das?", ar: "بُ",
-          options: ["ba", "bu"], correct: 1,
-          why: "بُ = bu (Damma)." },
-        { q: "Welches Zeichen ist die Fatha?",
-          options: ["بَ", "بُ"], arOpts: true, correct: 0,
-          why: "بَ tr\u00e4gt die Fatha. بُ tr\u00e4gt die Damma." },
+        { q: "Was macht die Fatha?",
+          hint: "Fatha = a.",
+          options: ["Laut a", "Laut u", "keinen Laut"], correct: 0,
+          why: "Die Fatha gibt den Laut a." },
+        { q: "Was macht die Damma?",
+          hint: "Damma = u.",
+          options: ["Laut a", "Laut u", "keinen Laut"], correct: 1,
+          why: "Die Damma gibt den Laut u." },
+        { q: "Welches Zeichen ist das?", ar: "\u0640\u064e",
+          hint: "Es ist ein gerader kleiner Strich oben.",
+          options: ["die Fatha", "die Damma"], correct: 0,
+          why: "Das ist die Fatha: ein Strich oben, Laut a." },
+        { q: "Welches Zeichen ist das?", ar: "\u0640\u064f",
+          hint: "Es ist ein kleines gekringeltes Zeichen oben.",
+          options: ["die Fatha", "die Damma"], correct: 1,
+          why: "Das ist die Damma: Laut u." },
         { q: "Wo steht die Damma?",
-          options: ["oben \u00fcber dem Buchstaben", "unten unter dem Buchstaben"], correct: 0,
-          why: "Die Damma steht oben \u00fcber dem Buchstaben: بُ." }
+          hint: "Fatha und Damma stehen beide oben.",
+          options: ["oben \u00fcber dem Zeichen", "unten unter dem Zeichen"], correct: 0,
+          why: "Die Damma steht oben \u00fcber dem Zeichen." }
       ]
     }
   ];
@@ -281,7 +283,7 @@ input.name {
     var h = topBar("");
     h += "<h1 style=\"text-align:center\">Deine Arabisch-Mission</h1>";
     h += "<div class=\"card\">";
-    h += "<p class=\"small\" style=\"text-align:center\">3 Abschnitte \u00b7 " + TOTAL + " Fragen \u00b7 ca. 5 Minuten</p>";
+    h += "<p class=\"small\" style=\"text-align:center\">3 Abschnitte \u00b7 " + TOTAL + " Fragen \u00b7 ca. 4 Minuten</p>";
     h += "<p class=\"small\" style=\"text-align:center\">Zum Schluss siehst du dein Ergebnis und kannst es deinem Lehrer schicken.</p>";
     h += "</div>";
     h += "<div class=\"card\">";
@@ -315,6 +317,7 @@ input.name {
     h += "<div class=\"qbar\"><i style=\"width:" + pct + "%\"></i></div>";
     h += "<div class=\"q\">" + fmt(q.q) + "</div>";
     if (q.ar) { h += "<div class=\"arbig\">" + q.ar + "</div>"; }
+    if (q.hint) { h += "<div class=\"hint\">Tipp: " + fmt(q.hint) + "</div>"; }
     h += "<div id=\"opts\">";
     for (var i = 0; i < q.options.length; i++) {
       var raw = q.options[i];
