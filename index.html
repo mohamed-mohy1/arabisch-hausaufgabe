@@ -137,6 +137,7 @@ p { margin: 0 0 10px 0; }
 .mistake { border-left: 4px solid #ef4444; background: #fff5f5; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
 .mistake .tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #b91c1c; }
 .mistake .mq { font-size: 15px; font-weight: 700; margin: 3px 0 6px 0; }
+.mistake .mqar { font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; font-size: 30px; vertical-align: -0.15em; direction: rtl; }
 .mistake .ma { font-size: 14px; color: #3b4363; }
 .mistake .ma b { color: #b91c1c; }
 .mistake .mc { font-size: 14px; color: #14532d; }
@@ -416,7 +417,7 @@ input.name {
       var a = state.answers[k];
       if (!a.ok) {
         var q = SECTIONS[a.si].questions[a.qi];
-        wrong.push("- " + SECTIONS[a.si].arName + " | " + stripTags(q.q)
+        wrong.push("- " + SECTIONS[a.si].arName + " | " + stripTags(q.q) + (q.ar ? " (" + q.ar + ")" : "")
           + " | جاوب: " + stripTags(q.options[a.chosen])
           + " | الصح: " + stripTags(q.options[q.correct]));
       }
@@ -465,7 +466,7 @@ input.name {
         var q = SECTIONS[a.si].questions[a.qi];
         wrongList.push("<div class=\"mistake\">"
           + "<div class=\"tag\">" + SECTIONS[a.si].arName + " \u00b7 " + SECTIONS[a.si].name + "</div>"
-          + "<div class=\"mq\">" + fmt(q.q) + "</div>"
+          + "<div class=\"mq\">" + fmt(q.q) + (q.ar ? " <span class=\"mqar\">" + q.ar + "</span>" : "") + "</div>"
           + (q.arOpts
             ? (function() {
                 var g1 = splitOption(q.options[a.chosen]);
