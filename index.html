@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arabisch-Hausaufgabe</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0); }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #0b1030;
+  color: #101528;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 14px 12px 40px 12px;
+}
+#app { max-width: 520px; margin: 0 auto; }
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.top { text-align: center; color: #cfd8ff; padding: 6px 0 14px 0; }
+.top .brand { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #6f7fbf; }
+h1 { font-size: 24px; line-height: 1.25; margin: 6px 0 8px 0; color: #ffffff; }
+h2 { font-size: 20px; margin: 0 0 10px 0; }
+p { margin: 0 0 10px 0; }
+.small { font-size: 14px; color: #5a6380; }
+.tiny { font-size: 12px; color: #7b84a3; }
+.sub { color: #dbe2ff; font-size: 15px; margin: 0; }
+
+.btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: #101528;
+  background: #ffffff;
+  border: 2px solid #d7dbe7;
+  border-radius: 14px;
+  padding: 15px 14px;
+  margin: 0 0 10px 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.btn:active { background: #eef1f8; }
+.btn.primary { background: #22d3ee; border-color: #22d3ee; color: #04212b; }
+.btn.primary:active { background: #12b8d2; }
+.btn.green { background: #22c55e; border-color: #22c55e; color: #05240f; }
+.btn.green:active { background: #17a34a; }
+.btn.ghost { background: transparent; color: #dbe2ff; border-color: #39406b; }
+
+.qbar { height: 8px; background: #e7eaf3; border-radius: 6px; overflow: hidden; margin: 4px 0 12px 0; }
+.qbar i { display: block; height: 8px; background: #22d3ee; border-radius: 6px; }
+.qnum { font-size: 13px; font-weight: 700; color: #6f7fbf; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.q { font-size: 19px; font-weight: 700; line-height: 1.35; margin-bottom: 14px; }
+
+.arbig {
+  direction: rtl;
+  text-align: center;
+  font-size: 70px;
+  line-height: 1.5;
+  margin: 4px 0 16px 0;
+  color: #0b1030;
+  font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+}
+.armid {
+  direction: rtl;
+  text-align: center;
+  font-size: 34px;
+  line-height: 1.6;
+  margin: 2px 0 10px 0;
+  font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+}
+
+.opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: #101528;
+  background: #f6f8fd;
+  border: 2px solid #d7dbe7;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 0 0 10px 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.opt:active { background: #e9eefb; }
+.opt:disabled { cursor: default; opacity: 1; }
+.opt.optar {
+  font-size: 44px;  text-align: center;
+  direction: rtl;
+  font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+  padding: 8px;
+  line-height: 1.4;
+}
+.opt.good { background: #dcfce7; border-color: #22c55e; }
+.opt.bad { background: #fee2e2; border-color: #ef4444; }
+
+.fb { margin-top: 4px; }
+.fb .fok, .fb .fno { border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+.fb .fok { background: #dcfce7; border: 2px solid #22c55e; }
+.fb .fno { background: #fee2e2; border: 2px solid #ef4444; }
+.fbt { font-weight: 800; font-size: 17px; margin-bottom: 4px; }
+.fbs { font-size: 15px; color: #2a3150; }
+
+.row { margin-bottom: 12px; }
+.row .lab { font-size: 14px; font-weight: 700; color: #2a3150; margin-bottom: 4px; }
+.row .lab .ar { direction: rtl; display: inline-block; margin-left: 6px; }
+.bar { height: 12px; background: #e7eaf3; border-radius: 7px; overflow: hidden; }
+.bar i { display: block; height: 12px; background: #22c55e; border-radius: 7px; }
+.bar.part i { background: #f59e0b; }
+.bar.low i { background: #ef4444; }
+.row .num { font-size: 13px; color: #5a6380; margin-top: 4px; font-weight: 700; }
+
+.score { text-align: center; padding: 6px 0 10px 0; }
+.score .big { font-size: 44px; font-weight: 800; color: #0b1030; line-height: 1; }
+.score .stars { font-size: 26px; color: #f59e0b; letter-spacing: 4px; margin-top: 6px; }
+.score .pct { font-size: 14px; color: #5a6380; margin-top: 6px; font-weight: 700; }
+
+.mistakes { margin-top: 4px; }
+.mistake { border-left: 4px solid #ef4444; background: #fff5f5; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.mistake .tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #b91c1c; }
+.mistake .mq { font-size: 15px; font-weight: 700; margin: 3px 0 6px 0; }
+.mistake .ma { font-size: 14px; color: #3b4363; }
+.mistake .ma b { color: #b91c1c; }
+.mistake .mc { font-size: 14px; color: #14532d; }
+.mistake .mc b { color: #15803d; }
+.mistake .mbig { direction: rtl; text-align: right; font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; font-size: 30px; line-height: 1.5; color: #101528; margin-top: 4px; }
+.arw { font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; font-size: 1.9em; line-height: 1.35; vertical-align: -0.1em; }
+.optmix .og { display: block; text-align: center; font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; font-size: 46px; line-height: 1.4; color: #0b1030; }
+.optmix .ol { display: block; text-align: center; font-size: 14px; font-weight: 600; color: #5a6380; }
+.mpair { display: block; margin-top: 6px; }
+.mpair .mi { display: inline-block; width: 48%; vertical-align: top; text-align: center; border-radius: 10px; padding: 6px 4px; margin-right: 2%; }
+.mpair .mi.bad { background: #fee2e2; }
+.mpair .mi.good { background: #dcfce7; }
+.mpair .g { font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; font-size: 40px; line-height: 1.4; color: #101528; }
+.mpair .l { font-size: 12px; color: #5a6380; }
+.allgood { background: #dcfce7; border: 2px solid #22c55e; border-radius: 14px; padding: 14px; text-align: center; font-weight: 700; color: #14532d; }
+
+input.name {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  font-size: 17px;
+  padding: 14px;
+  border: 2px solid #d7dbe7;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  color: #101528;
+  background: #f6f8fd;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.learnlist { margin: 0 0 12px 0; padding: 0; list-style: none; }
+.learnlist li { padding: 8px 0 8px 26px; position: relative; font-size: 16px; }
+.learnlist li:before { content: "\2713"; position: absolute; left: 2px; top: 8px; color: #22c55e; font-weight: 800; }
+.demo { background: #f6f8fd; border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 12px; }
+.demo .ar { direction: rtl; font-size: 34px; font-family: "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; }
+.demo .cap { font-size: 13px; color: #5a6380; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+  /* ------------------------------------------------------------------
+     EINSTELLUNG: WhatsApp-Nummer, an die das Ergebnis geht.
+     Nur diese eine Zeile aendern. Internationales Format, nur Ziffern,
+     z. B. "201012345678". Leer = WhatsApp oeffnet die Kontaktauswahl.
+     ------------------------------------------------------------------ */
+  var SEND_TO_WHATSAPP = "";
+
+  var SECTIONS = [
+    {
+      name: "Wie viele Buchstaben?",
+      arName: "عدد الحروف",
+      learn: "<p>Das arabische Alphabet hat <b>28 Buchstaben</b>.</p>"
+           + "<p>Das <b>Alif</b> schreibst du <b>ohne Hamza</b>:</p>"
+           + "<div class=\"demo\"><div class=\"ar\">ا</div><div class=\"cap\">Alif ohne Hamza</div></div>"
+           + "<p>Z\u00e4hlst du die <b>Hamza</b> (أ) als eigenen Buchstaben dazu, sind es <b>29</b>.</p>",
+      questions: [
+        { q: "Wie viele Buchstaben hat das arabische Alphabet?",
+          options: ["26", "28", "29"], correct: 1,
+          why: "28 Buchstaben. Das Alif ohne Hamza ist mitgez\u00e4hlt." },
+        { q: "Wie schreibst du das Alif?",
+          options: ["mit Hamza: أ", "ohne Hamza: ا"], arOpts: true, correct: 1,
+          why: "Das Alif schreibst du ohne Hamza: ا." },
+        { q: "Jetzt z\u00e4hlst du die Hamza (أ) als eigenen Buchstaben dazu. Wie viele Buchstaben sind es dann?",
+          options: ["27", "28", "29"], correct: 2,
+          why: "Mit der Hamza als eigenem Buchstaben sind es 29." },
+        { q: "Welches Zeichen ist das Alif ohne Hamza?",
+          options: ["أ", "ا", "ب"], arOpts: true, correct: 1,
+          why: "ا ist das Alif ohne Hamza. أ ist das Alif mit Hamza." }
+      ]
+    },
+    {
+      name: "Schreiben und Richtung",
+      arName: "طريقة الكتابة",
+      learn: "<ul class=\"learnlist\">"
+           + "<li>Arabisch schreibst du <b>von rechts nach links</b>.</li>"
+           + "<li>Die Buchstaben eines Wortes werden <b>verbunden</b>.</li>"
+           + "<li><b>Gro\u00df- und Kleinbuchstaben</b> gibt es nicht.</li></ul>"
+           + "<div class=\"demo\"><div class=\"ar\">بَاب</div><div class=\"cap\">Die Buchstaben h\u00e4ngen zusammen.</div></div>",
+      questions: [
+        { q: "In welche Richtung schreibst du Arabisch?",
+          options: ["von links nach rechts", "von rechts nach links"], correct: 1,
+          why: "Arabisch schreibst du von rechts nach links." },
+        { q: "Werden die Buchstaben in einem Wort verbunden?",
+          options: ["Ja, meistens verbunden", "Nein, immer getrennt"], correct: 0,
+          why: "Die Buchstaben h\u00e4ngen meistens zusammen, wie eine Handschrift." },
+        { q: "Gibt es im Arabischen Gro\u00df- und Kleinbuchstaben?",
+          options: ["Ja", "Nein"], correct: 1,
+          why: "Nein, es gibt keine Gro\u00df- und Kleinschreibung." },
+        { q: "Du schreibst ein Wort. An welcher Seite f\u00e4ngst du an?",
+          options: ["Links", "Rechts"], correct: 1,
+          why: "Du f\u00e4ngst rechts an und schreibst nach links." }
+      ]
+    },
+    {
+      name: "Fatha und Damma",
+      arName: "الفتحة والضمة",
+      learn: "<p>Die <b>Fatha</b> ist ein kleiner Strich <b>\u00fcber</b> dem Buchstaben.</p>"
+           + "<div class=\"demo\"><div class=\"ar\">بَ</div><div class=\"cap\">ba</div></div>"
+           + "<p>Die <b>Damma</b> ist ein kleines Zeichen <b>\u00fcber</b> dem Buchstaben.</p>"
+           + "<div class=\"demo\"><div class=\"ar\">بُ</div><div class=\"cap\">bu</div></div>",
+      questions: [
+        { q: "Was macht die Fatha mit dem Buchstaben?",
+          options: ["Sie gibt ihm den Laut \u201ea\u201c", "Sie gibt ihm den Laut \u201eu\u201c", "Sie gibt ihm keinen Laut"], correct: 0,
+          why: "Fatha = Laut \u201ea\u201c: بَ = ba." },
+        { q: "Was macht die Damma mit dem Buchstaben?",
+          options: ["Sie gibt ihm den Laut \u201ea\u201c", "Sie gibt ihm den Laut \u201eu\u201c", "Sie gibt ihm keinen Laut"], correct: 1,
+          why: "Damma = Laut \u201eu\u201c: بُ = bu." },
+        { q: "Wie liest du das?", ar: "بَ",
+          options: ["ba", "bu"], correct: 0,
+          why: "بَ = ba (Fatha)." },
+        { q: "Wie liest du das?", ar: "بُ",
+          options: ["ba", "bu"], correct: 1,
+          why: "بُ = bu (Damma)." },
+        { q: "Welches Zeichen ist die Fatha?",
+          options: ["بَ", "بُ"], arOpts: true, correct: 0,
+          why: "بَ tr\u00e4gt die Fatha. بُ tr\u00e4gt die Damma." },
+        { q: "Wo steht die Damma?",
+          options: ["oben \u00fcber dem Buchstaben", "unten unter dem Buchstaben"], correct: 0,
+          why: "Die Damma steht oben \u00fcber dem Buchstaben: بُ." }
+      ]
+    }
+  ];
+
+  var TOTAL = 0;
+  for (var s = 0; s < SECTIONS.length; s++) { TOTAL += SECTIONS[s].questions.length; }
+
+  var state = { name: "", si: 0, qi: 0, answers: [] };
+  var app = document.getElementById("app");
+
+  function offsetOf(si) {
+    var o = 0;
+    for (var i = 0; i < si; i++) { o += SECTIONS[i].questions.length; }
+    return o;
+  }
+
+  function topBar(sub) {
+    return "<div class=\"top\"><div class=\"brand\">Hausaufgabe \u00b7 Arabisch</div>"
+      + (sub ? "<p class=\"sub\">" + sub + "</p>" : "") + "</div>";
+  }
+
+  function renderStart() {
+    var h = topBar("");
+    h += "<h1 style=\"text-align:center\">Deine Arabisch-Mission</h1>";
+    h += "<div class=\"card\">";
+    h += "<p class=\"small\" style=\"text-align:center\">3 Abschnitte \u00b7 " + TOTAL + " Fragen \u00b7 ca. 5 Minuten</p>";
+    h += "<p class=\"small\" style=\"text-align:center\">Zum Schluss siehst du dein Ergebnis und kannst es deinem Lehrer schicken.</p>";
+    h += "</div>";
+    h += "<div class=\"card\">";
+    h += "<div class=\"qnum\">Dein Name</div>";
+    h += "<input class=\"name\" id=\"nm\" type=\"text\" placeholder=\"Wie hei\u00dft du?\" autocomplete=\"off\">";
+    h += "<button class=\"btn primary\" onclick=\"__start()\">Start</button>";
+    h += "</div>";
+    app.innerHTML = h;
+  }
+
+  function renderLearn() {
+    var sec = SECTIONS[state.si];
+    var h = topBar("Abschnitt " + (state.si + 1) + " von " + SECTIONS.length);
+    h += "<div class=\"card\">";
+    h += "<div class=\"qnum\">" + sec.arName + " \u00b7 Abschnitt " + (state.si + 1) + "</div>";
+    h += "<h2>" + sec.name + "</h2>";
+    h += fmt(sec.learn);
+    h += "<button class=\"btn primary\" onclick=\"__go()\">Los geht\u2019s</button>";
+    h += "</div>";
+    app.innerHTML = h;
+  }
+
+  function renderQuestion() {
+    var sec = SECTIONS[state.si];
+    var q = sec.questions[state.qi];
+    var n = offsetOf(state.si) + state.qi + 1;
+    var pct = Math.round(((n - 1) / TOTAL) * 100);
+    var h = topBar("Abschnitt " + (state.si + 1) + " \u00b7 " + sec.name);
+    h += "<div class=\"card\">";
+    h += "<div class=\"qnum\">Frage " + n + " von " + TOTAL + "</div>";
+    h += "<div class=\"qbar\"><i style=\"width:" + pct + "%\"></i></div>";
+    h += "<div class=\"q\">" + fmt(q.q) + "</div>";
+    if (q.ar) { h += "<div class=\"arbig\">" + q.ar + "</div>"; }
+    h += "<div id=\"opts\">";
+    for (var i = 0; i < q.options.length; i++) {
+      var raw = q.options[i];
+      var pureAr = !hasLatin(raw);
+      var inner;
+      var cls = "opt";
+      if (pureAr) {
+        cls += " optar";
+        inner = raw;
+      } else if (/[\u0600-\u06ff]/.test(raw)) {
+        var parts = raw.split(/([\u0600-\u06ff\u064b-\u065f]+)/);
+        cls += " optmix";
+        inner = "<span class=\"og\">" + (parts[1] || "") + "</span>"
+              + "<span class=\"ol\">" + String(parts[0] || "").replace(/[:\s]+$/, "") + "</span>";
+      } else {
+        inner = raw;
+      }
+      h += "<button class=\"" + cls + "\" id=\"o" + i + "\" onclick=\"__pick(" + i + ")\">" + inner + "</button>";
+    }
+    h += "</div>";
+    h += "<div id=\"fb\"></div>";
+    h += "</div>";
+    app.innerHTML = h;
+  }
+
+  function sectionScore(si) {
+    var got = 0, tot = SECTIONS[si].questions.length;
+    for (var i = 0; i < state.answers.length; i++) {
+      if (state.answers[i].si === si && state.answers[i].ok) { got++; }
+    }
+    return { got: got, tot: tot };
+  }
+
+  function renderSectionDone() {
+    var sec = SECTIONS[state.si];
+    var sc = sectionScore(state.si);
+    var last = (state.si === SECTIONS.length - 1);
+    var h = topBar("Abschnitt " + (state.si + 1) + " von " + SECTIONS.length);
+    h += "<div class=\"card\" style=\"text-align:center\">";
+    h += "<div class=\"qnum\" style=\"text-align:center\">" + sec.arName + "</div>";
+    h += "<h2>" + sec.name + "</h2>";
+    h += "<div class=\"score\"><div class=\"big\">" + sc.got + " / " + sc.tot + "</div>";
+    h += "<div class=\"pct\">" + (sc.got === sc.tot ? "Alles richtig!" : "Weiter geht\u2019s") + "</div></div>";
+    h += "<button class=\"btn primary\" onclick=\"__sectionNext()\">" + (last ? "Ergebnis ansehen" : "N\u00e4chster Abschnitt") + "</button>";
+    h += "</div>";
+    app.innerHTML = h;
+  }
+
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+  function dateStr() {
+    var d = new Date();
+    return pad2(d.getDate()) + "." + pad2(d.getMonth() + 1) + "." + d.getFullYear();
+  }
+
+  function splitOption(raw) {
+    var parts = String(raw).split(/([\u0600-\u06ff\u064b-\u065f]+)/);
+    return { ar: parts[1] || String(raw), la: String(parts[0] || "").replace(/[:\s]+$/, "") };
+  }
+
+  function hasLatin(t) { return /[A-Za-z\u00c0-\u024f]/.test(String(t)); }
+
+  function fmt(t) {
+    return String(t).replace(/([\u0600-\u06ff\u064b-\u065f\u0670\u06d6-\u06ed]+)/g, '<span class="arw">$1</span>');
+  }
+
+  function stripTags(t) {
+    return decodeEnt(String(t).replace(/<[^>]*>/g, ""));
+  }
+
+  function decodeEnt(t) {
+    return String(t)
+      .replace(/&#x([0-9a-fA-F]+);/g, function(m, h) { return String.fromCharCode(parseInt(h, 16)); })
+      .replace(/&#([0-9]+);/g, function(m, d) { return String.fromCharCode(parseInt(d, 10)); });
+  }
+
+  function totalScore() {
+    var got = 0;
+    for (var i = 0; i < state.answers.length; i++) { if (state.answers[i].ok) { got++; } }
+    return got;
+  }
+
+  function buildMessage() {
+    var got = totalScore();
+    var L = [];
+    L.push("نتيجة واجب الطالب: " + (state.name ? state.name : "بدون اسم"));
+    L.push("التاريخ: " + dateStr());
+    L.push("الدرجة: " + got + " من " + TOTAL);
+    L.push("");
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var sc = sectionScore(i);
+      L.push(SECTIONS[i].arName + ": " + sc.got + " من " + sc.tot);
+    }
+    var wrong = [];
+    for (var k = 0; k < state.answers.length; k++) {
+      var a = state.answers[k];
+      if (!a.ok) {
+        var q = SECTIONS[a.si].questions[a.qi];
+        wrong.push("- " + SECTIONS[a.si].arName + " | " + stripTags(q.q)
+          + " | جاوب: " + stripTags(q.options[a.chosen])
+          + " | الصح: " + stripTags(q.options[q.correct]));
+      }
+    }
+    L.push("");
+    if (wrong.length) {
+      L.push("الغلطات:");
+      for (var w = 0; w < wrong.length; w++) { L.push(wrong[w]); }
+    } else {
+      L.push("مفيش غلطات، كله صح.");
+    }
+    return L.join("\n");
+  }
+
+  function renderResult() {
+    var got = totalScore();
+    var pct = Math.round((got / TOTAL) * 100);
+    var stars = pct >= 90 ? 3 : (pct >= 70 ? 2 : (pct >= 50 ? 1 : 0));
+    var starTxt = "";
+    for (var st = 0; st < 3; st++) { starTxt += (st < stars ? "\u2605" : "\u2606"); }
+
+    var h = topBar("Geschafft" + (state.name ? ", " + state.name : "") + "!");
+    h += "<div class=\"card\">";
+    h += "<div class=\"score\">";
+    h += "<div class=\"big\">" + got + " / " + TOTAL + "</div>";
+    h += "<div class=\"stars\">" + starTxt + "</div>";
+    h += "<div class=\"pct\">" + pct + " % richtig \u00b7 " + dateStr() + "</div>";
+    h += "</div>";
+
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var sc = sectionScore(i);
+      var p = sc.tot ? Math.round((sc.got / sc.tot) * 100) : 0;
+      var cls = p === 100 ? "" : (p >= 50 ? "part" : "low");
+      h += "<div class=\"row\">";
+      h += "<div class=\"lab\"><span class=\"ar\">" + SECTIONS[i].arName + "</span> " + SECTIONS[i].name + "</div>";
+      h += "<div class=\"bar " + cls + "\"><i style=\"width:" + p + "%\"></i></div>";
+      h += "<div class=\"num\">" + sc.got + " von " + sc.tot + "</div>";
+      h += "</div>";
+    }
+    h += "</div>";
+
+    var wrongList = [];
+    for (var k = 0; k < state.answers.length; k++) {
+      var a = state.answers[k];
+      if (!a.ok) {
+        var q = SECTIONS[a.si].questions[a.qi];
+        wrongList.push("<div class=\"mistake\">"
+          + "<div class=\"tag\">" + SECTIONS[a.si].arName + " \u00b7 " + SECTIONS[a.si].name + "</div>"
+          + "<div class=\"mq\">" + fmt(q.q) + "</div>"
+          + (q.arOpts
+            ? (function() {
+                var g1 = splitOption(q.options[a.chosen]);
+                var g2 = splitOption(q.options[q.correct]);
+                return "<div class=\"mpair\">"
+                  + "<div class=\"mi bad\"><div class=\"g\">" + g1.ar + "</div><div class=\"l\">" + (g1.la ? g1.la + " \u00b7 " : "") + "deine Antwort</div></div>"
+                  + "<div class=\"mi good\"><div class=\"g\">" + g2.ar + "</div><div class=\"l\">" + (g2.la ? g2.la + " \u00b7 " : "") + "richtig</div></div>"
+                  + "</div>";
+              })()
+            : "<div class=\"ma\">Deine Antwort: <b>" + fmt(q.options[a.chosen]) + "</b></div>"
+              + "<div class=\"mc\">Richtig: <b>" + fmt(q.options[q.correct]) + "</b></div>")
+          + "</div>");
+      }
+    }
+
+    h += "<div class=\"card\">";
+    h += "<h2>Deine Fehler</h2>";
+    if (wrongList.length) {
+      h += "<div class=\"mistakes\">" + wrongList.join("") + "</div>";
+    } else {
+      h += "<div class=\"allgood\">Keine Fehler. Alles richtig!</div>";
+    }
+    h += "</div>";
+
+    h += "<div class=\"card\">";
+    h += "<p class=\"small\" style=\"text-align:center;margin-bottom:12px\">Schick dein Ergebnis an deinen Lehrer.</p>";
+    h += "<a class=\"btn green\" id=\"wa\" href=\"#\">Ergebnis per WhatsApp senden</a>";
+    h += "<button class=\"btn\" onclick=\"__restart()\">Nochmal spielen</button>";
+    h += "<p class=\"tiny\" style=\"text-align:center;margin:6px 0 0 0\">Tipp: Du kannst diese Seite auch als Screenshot speichern.</p>";
+    h += "</div>";
+
+    app.innerHTML = h;
+    var msg = buildMessage();
+    var num = String(SEND_TO_WHATSAPP).replace(/[^0-9]/g, "");
+    document.getElementById("wa").href = (num ? "https://wa.me/" + num : "https://wa.me/") + "?text=" + encodeURIComponent(msg);
+  }
+
+  window.__start = function() {
+    var el = document.getElementById("nm");
+    state.name = el && el.value ? el.value.replace(/^\s+|\s+$/g, "").substring(0, 40) : "";
+    state.si = 0; state.qi = 0; state.answers = [];
+    renderLearn();
+  };
+
+  window.__go = function() { renderQuestion(); };
+
+  window.__pick = function(i) {
+    var sec = SECTIONS[state.si];
+    var q = sec.questions[state.qi];
+    var btns = document.getElementById("opts").getElementsByTagName("button");
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].disabled = true;
+      btns[k].onclick = null;
+    }
+    var ok = (i === q.correct);
+    btns[i].className = btns[i].className + (ok ? " good" : " bad");
+    if (!ok) { btns[q.correct].className = btns[q.correct].className + " good"; }
+    state.answers.push({ si: state.si, qi: state.qi, chosen: i, ok: ok });
+    var fb = document.getElementById("fb");
+    fb.innerHTML = "<div class=\"" + (ok ? "fok" : "fno") + "\">"
+      + "<div class=\"fbt\">" + (ok ? "Richtig!" : "Nicht richtig") + "</div>"
+      + "<div class=\"fbs\">" + fmt(q.why) + "</div></div>"
+      + "<button class=\"btn primary\" onclick=\"__next()\">Weiter</button>";
+  };
+
+  window.__next = function() {
+    var sec = SECTIONS[state.si];
+    if (state.qi < sec.questions.length - 1) {
+      state.qi++;
+      renderQuestion();
+    } else {
+      renderSectionDone();
+    }
+  };
+
+  window.__sectionNext = function() {
+    if (state.si < SECTIONS.length - 1) {
+      state.si++;
+      state.qi = 0;
+      renderLearn();
+    } else {
+      renderResult();
+    }
+  };
+
+  window.__restart = function() {
+    state.si = 0; state.qi = 0; state.answers = [];
+    renderStart();
+  };
+
+  renderStart();
+})();
+</script>
+</body>
+</html>
